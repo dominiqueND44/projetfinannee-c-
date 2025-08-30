@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\hp\\source\\repos\\RHWebApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|c:\\users\\hp\\source\\repos\\rhwebapp\\rhwebapp\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|solutionrelative:rhwebapp\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|c:\\users\\hp\\source\\repos\\rhwebapp\\rhwebapp\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|solutionrelative:rhwebapp\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|c:\\users\\hp\\source\\repos\\rhwebapp\\rhwebapp\\controllers\\taskrhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|solutionrelative:rhwebapp\\controllers\\taskrhscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|c:\\users\\hp\\source\\repos\\rhwebapp\\rhwebapp\\models\\taskrh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5E8764B4-AB41-451A-8212-8ABCBEA6B8FE}|RHWebApp\\RHWebApp.csproj|solutionrelative:rhwebapp\\models\\taskrh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "RHWebApp\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "RHWebApp\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAvwBEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T22:31:11.9Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "RHWebApp\\Controllers\\UsersController.cs",
+              "ToolTip": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "RHWebApp\\Controllers\\UsersController.cs",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAswHUAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T21:39:13.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TaskRH.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Models\\TaskRH.cs",
+              "RelativeDocumentMoniker": "RHWebApp\\Models\\TaskRH.cs",
+              "ToolTip": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Models\\TaskRH.cs",
+              "RelativeToolTip": "RHWebApp\\Models\\TaskRH.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T04:56:04.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TaskRHsController.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Controllers\\TaskRHsController.cs",
+              "RelativeDocumentMoniker": "RHWebApp\\Controllers\\TaskRHsController.cs",
+              "ToolTip": "C:\\Users\\hp\\source\\repos\\RHWebApp\\RHWebApp\\Controllers\\TaskRHsController.cs",
+              "RelativeToolTip": "RHWebApp\\Controllers\\TaskRHsController.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAADwv3YAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T04:58:18.955Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
