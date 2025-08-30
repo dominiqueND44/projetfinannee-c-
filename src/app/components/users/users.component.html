@@ -1,0 +1,63 @@
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+      <h2 class="h5 mb-0 fw-bold">
+        Liste des utilisateurs
+      </h2>
+      <a class="btn btn-primary" routerLink="/users/add">
+        Ajouter
+      </a>
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Nom complet</th>
+              <th>Email</th>
+              <th>Rôle</th>
+              <th>Département</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.id }}</td>
+              <td>{{ user.fullName }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="badge"
+                      [ngClass]="{
+                        'bg-primary': user.role === 'ADMIN',
+                        'bg-success': user.role === 'MANAGER',
+                        'bg-secondary': user.role === 'EMPLOYE'
+                      }">
+                  {{ user.role }}
+                </span>
+              </td>
+              <td>{{ user.departement?.name || 'Non assigné' }}</td>
+              <td>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm btn-outline-primary"
+                          [routerLink]="['/users/edit', user.id]">Modifier</button>
+                  <button class="btn btn-sm btn-outline-danger"
+                          (click)="deleteUser(user.id)">Supprimer</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="users.length === 0 && !isLoading" class="text-center py-5 text-muted">
+        <h5>Aucun utilisateur enregistré</h5>
+        <p>Commencez par ajouter un nouvel utilisateur</p>
+        <button class="btn btn-primary" routerLink="/users/add">Ajouter un utilisateur</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

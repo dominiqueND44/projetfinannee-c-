@@ -1,0 +1,76 @@
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 py-3">
+      <h2 class="h5 mb-0 fw-bold">
+        {{ isEditMode ? 'Modifier utilisateur' : 'Ajouter un utilisateur' }}
+      </h2>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+        <!-- Nom complet -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Nom complet</label>
+          <input type="text" class="form-control" formControlName="fullName"
+                 [class.is-invalid]="submitted && f['fullName'].errors">
+          <div *ngIf="submitted && f['fullName'].errors" class="invalid-feedback">
+            <div *ngIf="f['fullName'].errors['required']">Le nom complet est obligatoire</div>
+            <div *ngIf="f['fullName'].errors['minlength']">Minimum 3 caractères</div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email</label>
+          <input type="email" class="form-control" formControlName="email"
+                 [class.is-invalid]="submitted && f['email'].errors">
+          <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+            <div *ngIf="f['email'].errors['required']">L'email est obligatoire</div>
+            <div *ngIf="f['email'].errors['email']">Format d'email invalide</div>
+          </div>
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Mot de passe</label>
+          <input type="password" class="form-control" formControlName="passwordHash"
+                 [class.is-invalid]="submitted && f['passwordHash'].errors">
+          <div *ngIf="submitted && f['passwordHash'].errors" class="invalid-feedback">
+            <div *ngIf="f['passwordHash'].errors['required']">Le mot de passe est obligatoire</div>
+            <div *ngIf="f['passwordHash'].errors['minlength']">Minimum 6 caractères</div>
+          </div>
+        </div>
+
+        <!-- Rôle -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Rôle</label>
+          <select class="form-select" formControlName="role">
+            <option *ngFor="let r of roles" [ngValue]="r">{{ r }}</option>
+          </select>
+        </div>
+
+        <!-- Département -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Département</label>
+          <select class="form-select" formControlName="departementId">
+            <option [ngValue]="null">-- Aucun département --</option>
+            <option *ngFor="let d of departements" [ngValue]="d.id">{{ d.name }}</option>
+          </select>
+        </div>
+
+        <!-- Boutons -->
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <a routerLink="/users" class="btn btn-outline-secondary">Annuler</a>
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+            {{ isEditMode ? 'Enregistrer' : 'Créer' }}
+            <span *ngIf="isLoading" class="ms-2 spinner-border spinner-border-sm"></span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

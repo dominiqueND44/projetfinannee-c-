@@ -1,0 +1,77 @@
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 py-3">
+      <h2 class="h5 mb-0 fw-bold">📋 Mes tâches</h2>
+    </div>
+
+    <div class="card-body">
+      
+      <!-- Message succès -->
+      <div *ngIf="success" class="alert alert-success text-center">
+        {{ success }}
+      </div>
+
+      <!-- Spinner -->
+      <div *ngIf="loading" class="text-center py-5">
+        <span class="spinner-border"></span>
+      </div>
+
+      <!-- Aucune tâche -->
+      <div *ngIf="!loading && tasks.length === 0" class="text-center text-muted py-5">
+        🚫 Vous n'avez aucune tâche assignée.
+      </div>
+
+      <!-- Tableau -->
+      <div *ngIf="!loading && tasks.length > 0" class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Titre</th>
+              <th>Description</th>
+              <th>Date limite</th>
+              <th>Status</th>
+              <th>Département</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let task of tasks" [ngClass]="{'table-danger': isExpired(task)}">
+              <td>{{ task.id }}</td>
+              <td class="fw-bold">{{ task.title }}</td>
+              <td>{{ task.description }}</td>
+              <td>{{ task.dateLimite | date:'shortDate' }}</td>
+              <td>
+                <ng-container *ngIf="!isExpired(task); else expiredStatus">
+                  <select [(ngModel)]="task.status" class="form-select form-select-sm">
+                    <option value="EN_COURS">EN COURS</option>
+                    <option value="TERMINE">TERMINÉ</option>
+                  </select>
+                </ng-container>
+                <ng-template #expiredStatus>
+                  <span class="text-danger fw-bold">Non effectuée</span>
+                </ng-template>
+              </td>
+              <td>{{ task.departement?.name }}</td>
+              <td class="text-center">
+                <ng-container *ngIf="!isExpired(task); else expiredAction">
+                  <button (click)="updateStatus(task)" class="btn btn-sm btn-outline-primary">
+                    Mettre à jour
+                  </button>
+                </ng-container>
+                <ng-template #expiredAction>
+                  <span class="text-muted">❌ Bloqué</span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Message erreur -->
+      <div *ngIf="error" class="alert alert-danger mt-3">
+        {{ error }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="card shadow-sm border-0">
+  <div class="card-header bg-white border-0 py-3">
+    <h2 class="h5 mb-0 fw-bold">Ajouter un employé</h2>
+  </div>
+
+  <div class="card-body">
+    <form (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Nom complet</label>
+        <input type="text" [(ngModel)]="employee.fullName" name="fullName" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" [(ngModel)]="employee.email" name="email" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Mot de passe</label>
+        <input type="password" [(ngModel)]="employee.passwordHash" name="passwordHash" class="form-control" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+
+    <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+  </div>
+</div>

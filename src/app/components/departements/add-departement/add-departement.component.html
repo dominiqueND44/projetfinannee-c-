@@ -1,0 +1,42 @@
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 py-3">
+      <h2 class="h5 mb-0 fw-bold">
+        {{ isEditMode ? 'Modifier département' : 'Ajouter un département' }}
+      </h2>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="departementForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Nom du département</label>
+          <input type="text" class="form-control" formControlName="name"
+                 [class.is-invalid]="submitted && f['name'].errors">
+          <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+            <div *ngIf="f['name'].errors['required']">Le nom est obligatoire</div>
+            <div *ngIf="f['name'].errors['minlength']">Minimum 3 caractères</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Manager</label>
+          <select class="form-select" formControlName="managerId">
+            <option [ngValue]="null">-- Aucun manager --</option>
+            <option *ngFor="let manager of potentialManagers" [ngValue]="manager.id">
+              {{ manager.fullName }}
+            </option>
+          </select>
+          <small class="text-muted">Seuls les managers sont listés</small>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <a routerLink="/departements" class="btn btn-outline-secondary">Annuler</a>
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+            {{ isEditMode ? 'Enregistrer' : 'Créer' }}
+            <span *ngIf="isLoading" class="ms-2 spinner-border spinner-border-sm"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

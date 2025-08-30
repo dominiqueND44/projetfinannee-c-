@@ -1,0 +1,47 @@
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-0 py-3">
+      <h2 class="h5 mb-0 fw-bold">{{ isEditMode ? 'Modifier la tâche' : 'Créer une tâche' }}</h2>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="saveTask()">
+        <div class="mb-3">
+          <label class="form-label">Titre</label>
+          <input type="text" class="form-control" [(ngModel)]="task.title" name="title" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" [(ngModel)]="task.description" name="description"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date limite</label>
+          <input type="date" class="form-control" [(ngModel)]="task.dateLimite" name="dateLimite" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Employé</label>
+          <select class="form-select" [(ngModel)]="task.employeeId" name="employeeId" required>
+            <option value="0" disabled>Choisir un employé</option>
+            <option *ngFor="let emp of employees" [value]="emp.id">{{ emp.fullName }}</option>
+          </select>
+        </div>
+
+        <div class="mb-3" *ngIf="isEditMode">
+          <label class="form-label">Status</label>
+          <select class="form-select" [(ngModel)]="task.status" name="status">
+            <option value="EN_COURS">EN_COURS</option>
+            <option value="TERMINE">TERMINE</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">{{ isEditMode ? 'Mettre à jour' : 'Créer' }}</button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="cancel()">Annuler</button>
+      </form>
+
+      <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+    </div>
+  </div>
+</div>
